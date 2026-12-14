@@ -1362,6 +1362,7 @@ int rtl8822ce_init_txbd_ring(_adapter *padapter, unsigned int q_idx,
 	t_priv->tx_ring[q_idx].buf_desc = txbd;
 	t_priv->tx_ring[q_idx].dma = dma;
 	t_priv->tx_ring[q_idx].idx = 0;
+	t_priv->tx_ring[q_idx].hw_rp_cache = 0;
 	t_priv->tx_ring[q_idx].entries = entries;
 	_rtw_init_queue(&t_priv->tx_ring[q_idx].queue);
 	t_priv->tx_ring[q_idx].qlen = 0;
