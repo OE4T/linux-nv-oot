@@ -103,6 +103,8 @@ void rtl8822ce_reset_bd(_adapter *padapter)
 				}
 			}
 			ring->idx = 0;
+			/* A cached completion belongs to the previous ring. */
+			ring->hw_rp_cache = 0;
 		}
 	}
 	_exit_critical(&pdvobjpriv->irq_th_lock, &irqL);
